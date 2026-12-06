@@ -17,9 +17,7 @@ EXPECTED = {
 errors = []
 
 def frontmatter(path):
-    text = path.read_text(encoding="utf-8").replace("
-", "
-")
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
     if not m:
         errors.append(f"{path.name}: missing frontmatter"); return {}, text
