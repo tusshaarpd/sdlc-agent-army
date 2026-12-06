@@ -6,6 +6,7 @@
 | Requirement | Test(s) | Result |
 |---|---|---|
 | US-1 / AC-1 | | |
+| SC-1 (P0) | | |
 | NFR Performance | | |
 
 ## Results by test type

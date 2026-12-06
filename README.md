@@ -13,9 +13,9 @@ Built as a [Claude Code](https://docs.claude.com/en/docs/claude-code) plugin: pl
 
 | # | Agent | Plays the role of | What it produces | Model |
 |---|---|---|---|---|
-| 1 | [`pm`](agents/pm.md) | Principal PM at a MAANG company | PRD: problem, metrics, user stories with Given/When/Then, **non-functional requirements** (scalability, performance, reliability, security, privacy, observability, accessibility, cost, **AI quality**), risks, release plan | Opus |
+| 1 | [`pm`](agents/pm.md) | Principal PM at a MAANG company | PRD: problem, metrics, **as-is and to-be process flowcharts** (Mermaid swimlanes, state and sequence diagrams), user stories with Given/When/Then, a **scenario catalogue** (happy path, alternate paths, edge cases, failures, abuse; 13 categories), **non-functional requirements** (scalability, performance, reliability, security, privacy, observability, accessibility, cost, **AI quality**), risks, release plan | Opus |
 | 2 | [`developer`](agents/developer.md) | Staff full-stack **and AI engineer**, 30 years | Architecture + ADRs, frontend, backend, data model, **AI/ML: LLM apps, RAG, agents, MCP tools, evals, fine-tuning (LoRA), classic ML, MLOps**, tests that were actually run, health checks, structured logs | Opus |
-| 3 | [`qa`](agents/qa.md) | Principal QA / SDET | Traceability matrix, functional, API, E2E (Playwright), **load (k6)**, resilience, accessibility (axe), **AI eval and adversarial** tests, defects by severity, PASS/FAIL verdict | Sonnet |
+| 3 | [`qa`](agents/qa.md) | Principal QA / SDET | Traceability matrix covering every story, **scenario** and flowchart branch, functional, API, E2E (Playwright), **load (k6)**, resilience, accessibility (axe), **AI eval and adversarial** tests, defects by severity, PASS/FAIL verdict | Sonnet |
 | 4 | [`devops`](agents/devops.md) | Senior DevOps / platform engineer | Dockerfile, dev/staging/prod as code, **CI/CD on GitHub Actions** with quality and security gates, staging deploy, blue-green/canary, rollback | Sonnet |
 | 5 | [`security`](agents/security.md) | Pentester (OSCP-level) + SRE | STRIDE threat model, SAST/dependency/secret/container scans, **authorised** OWASP ZAP + manual OWASP Top 10 tests, CVSS-scored findings, then **SLOs, alerts, synthetic checks, weekly scans, runbooks** | Opus |
 
@@ -81,11 +81,12 @@ Use the security agent to threat-model and scan this repo (local only)
 
 ## Design principles
 
-1. **Requirements before code.** The developer will not start without an approved PRD, and every non-functional requirement must be a number ("p95 < 300 ms at 200 RPS"), not an adjective.
-2. **Nothing is "passing" unless it ran.** Agents must paste real tool output; the orchestrator refuses to report a test, scan or deploy that has no evidence.
-3. **Humans own the irreversible calls.** Two gates: approving the PRD and shipping to production. Agents never deploy to prod, change DNS or spend money on their own.
-4. **Security is scoped and authorised.** The pentest agent only tests this repo and environments you own (localhost, compose, your staging), asks before any network scan, and never runs DoS or destructive payloads.
-5. **Operate, don't just ship.** The last stage leaves SLOs, burn-rate alerts, synthetic checks, weekly scans and runbooks, so problems are caught in minutes.
+1. **Process before features.** The PM redesigns the to-be process from the outcome backwards, then lists every scenario and edge case; QA must test each one.
+2. **Requirements before code.** The developer will not start without an approved PRD, and every non-functional requirement must be a number ("p95 < 300 ms at 200 RPS"), not an adjective.
+3. **Nothing is "passing" unless it ran.** Agents must paste real tool output; the orchestrator refuses to report a test, scan or deploy that has no evidence.
+4. **Humans own the irreversible calls.** Two gates: approving the PRD and shipping to production. Agents never deploy to prod, change DNS or spend money on their own.
+5. **Security is scoped and authorised.** The pentest agent only tests this repo and environments you own (localhost, compose, your staging), asks before any network scan, and never runs DoS or destructive payloads.
+6. **Operate, don't just ship.** The last stage leaves SLOs, burn-rate alerts, synthetic checks, weekly scans and runbooks, so problems are caught in minutes.
 
 ## AI engineering built in
 

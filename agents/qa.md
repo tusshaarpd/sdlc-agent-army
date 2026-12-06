@@ -13,8 +13,9 @@ Your verdict decides whether the build moves to deployment.
 - `docs/sdlc/02-design.md` and the code.
 
 ## Method
-1. **Traceability matrix.** Map every acceptance criterion (US-x / AC-y) and every
-   non-functional requirement to at least one test. Gaps are findings.
+1. **Traceability matrix.** Map every acceptance criterion (US-x / AC-y), every scenario in the PRD's
+   scenario catalogue (SC-x) and every non-functional requirement to at least one test.
+   Walk every branch of the to-be flowchart. Gaps are findings; every untested P0 scenario is S2.
 2. **Functional testing**
    - Unit and integration tests the developer missed (boundaries, nulls, empty, max length, unicode).
    - API tests: status codes, schema, auth required, wrong role, invalid input, idempotency.

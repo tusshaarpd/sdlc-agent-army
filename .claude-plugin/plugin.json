@@ -1,6 +1,6 @@
 {
   "name": "sdlc-agent-army",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Five Claude Code agents that run the whole SDLC: MAANG-level PM, 30-year full-stack + AI developer (LLM, RAG, agents, evals, fine-tuning, MLOps), QA/SDET, DevOps, and pentester + SRE monitoring, orchestrated by /sdlc with human approval gates.",
   "author": { "name": "Tushar Prasad", "url": "https://github.com/tusshaarpd" },
   "homepage": "https://github.com/tusshaarpd/sdlc-agent-army",
