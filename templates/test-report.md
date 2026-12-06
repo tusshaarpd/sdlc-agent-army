@@ -17,6 +17,7 @@
 | Performance | k6 / Locust | | | p50 / p95 / p99, error rate |
 | Reliability | | | | |
 | Accessibility | axe-core | | | |
+| AI eval | golden set + LLM judge | | | accuracy, groundedness, hallucination rate, cost/request |
 
 ## Defects
 | ID | Severity | Steps to reproduce | Expected | Actual | Status |

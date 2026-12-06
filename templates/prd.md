@@ -37,6 +37,7 @@
 | Cost | |
 | Compatibility | |
 | Operability | |
+| AI quality | |
 
 ## 7. Data and API sketch
 

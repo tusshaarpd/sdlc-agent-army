@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 KNOWN_TOOLS = {"Read", "Write", "Edit", "Glob", "Grep", "Bash", "WebSearch", "WebFetch"}
 KNOWN_MODELS = {"opus", "sonnet", "haiku", "inherit"}
 EXPECTED = {
-    "pm": ["docs/sdlc/01-prd.md", "GATE:", "Scalability", "Reliability"],
-    "developer": ["docs/sdlc/02-design.md", "/healthz"],
-    "qa": ["docs/sdlc/03-test-report.md", "VERDICT: PASS", "VERDICT: FAIL"],
+    "pm": ["docs/sdlc/01-prd.md", "GATE:", "Scalability", "Reliability", "AI quality"],
+    "developer": ["docs/sdlc/02-design.md", "/healthz", "RAG", "Evals first", "Fine-tuning", "WebSearch"],
+    "qa": ["docs/sdlc/03-test-report.md", "VERDICT: PASS", "VERDICT: FAIL", "make eval"],
     "devops": ["docs/sdlc/04-deploy.md", "GATE:", "rollback"],
     "security": ["docs/sdlc/05-security-report.md", "SECURITY: CLEAR", "SECURITY: BLOCKED", "authoris"],
 }

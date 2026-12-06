@@ -35,6 +35,7 @@ without asking you a single question, and a QA engineer can test it without gues
    | Cost | Monthly infra budget ceiling and the unit cost to watch |
    | Compatibility | Browsers, devices, API versions, backward compatibility |
    | Operability | Config, feature flags, rollback plan |
+   | AI quality (if any AI feature) | Accuracy / groundedness target on a golden set, max hallucination rate, cost per request, fallback when the model is unsure or down, where a human reviews |
 
 7. **Data and API sketch.** Main entities, key fields, and the endpoints or events the stories need.
    Leave the detailed design to the developer, but remove ambiguity.

@@ -13,9 +13,9 @@ Built as a [Claude Code](https://docs.claude.com/en/docs/claude-code) plugin: pl
 
 | # | Agent | Plays the role of | What it produces | Model |
 |---|---|---|---|---|
-| 1 | [`pm`](agents/pm.md) | Principal PM at a MAANG company | PRD: problem, metrics, user stories with Given/When/Then, **non-functional requirements** (scalability, performance, reliability, security, privacy, observability, accessibility, cost), risks, release plan | Opus |
-| 2 | [`developer`](agents/developer.md) | Staff full-stack engineer, 30 years | Architecture + ADRs, frontend, backend, data model, tests that were actually run, health checks, structured logs | Opus |
-| 3 | [`qa`](agents/qa.md) | Principal QA / SDET | Traceability matrix, functional, API, E2E (Playwright), **load (k6)**, resilience, accessibility (axe) tests, defects by severity, PASS/FAIL verdict | Sonnet |
+| 1 | [`pm`](agents/pm.md) | Principal PM at a MAANG company | PRD: problem, metrics, user stories with Given/When/Then, **non-functional requirements** (scalability, performance, reliability, security, privacy, observability, accessibility, cost, **AI quality**), risks, release plan | Opus |
+| 2 | [`developer`](agents/developer.md) | Staff full-stack **and AI engineer**, 30 years | Architecture + ADRs, frontend, backend, data model, **AI/ML: LLM apps, RAG, agents, MCP tools, evals, fine-tuning (LoRA), classic ML, MLOps**, tests that were actually run, health checks, structured logs | Opus |
+| 3 | [`qa`](agents/qa.md) | Principal QA / SDET | Traceability matrix, functional, API, E2E (Playwright), **load (k6)**, resilience, accessibility (axe), **AI eval and adversarial** tests, defects by severity, PASS/FAIL verdict | Sonnet |
 | 4 | [`devops`](agents/devops.md) | Senior DevOps / platform engineer | Dockerfile, dev/staging/prod as code, **CI/CD on GitHub Actions** with quality and security gates, staging deploy, blue-green/canary, rollback | Sonnet |
 | 5 | [`security`](agents/security.md) | Pentester (OSCP-level) + SRE | STRIDE threat model, SAST/dependency/secret/container scans, **authorised** OWASP ZAP + manual OWASP Top 10 tests, CVSS-scored findings, then **SLOs, alerts, synthetic checks, weekly scans, runbooks** | Opus |
 
@@ -87,11 +87,21 @@ Use the security agent to threat-model and scan this repo (local only)
 4. **Security is scoped and authorised.** The pentest agent only tests this repo and environments you own (localhost, compose, your staging), asks before any network scan, and never runs DoS or destructive payloads.
 5. **Operate, don't just ship.** The last stage leaves SLOs, burn-rate alerts, synthetic checks, weekly scans and runbooks, so problems are caught in minutes.
 
+## AI engineering built in
+
+The developer agent treats AI as engineering, not magic:
+
+1. **Simplest pattern first:** rule or classic ML → one LLM call with structured output → RAG → fixed workflow → agent → fine-tuning, and only moves up when an eval says it must.
+2. **Evals before prompts:** a golden set and `make eval` ship with the code; QA re-runs them and adds adversarial cases.
+3. **Checks current docs:** looks up model IDs, prices and SDK syntax on the web instead of writing them from memory.
+4. **Production-ready:** prompt caching, streaming, token budgets, fallback models, prompt-injection defence, OWASP LLM Top 10, cost and latency logged per call, MLflow and drift monitoring for classic ML.
+
 ## Tooling the agents use (when installed on your machine)
 
 | Stage | Tools |
 |---|---|
-| QA | pytest / vitest, Playwright, k6 or Locust, axe-core / Lighthouse |
+| Developer (AI) | Anthropic / OpenAI SDKs, pgvector, Qdrant, FAISS, Hugging Face PEFT + TRL, MLflow, Langfuse |
+| QA | pytest / vitest, Playwright, k6 or Locust, axe-core / Lighthouse, eval harness + LLM judge |
 | DevOps | Docker, Docker Compose, GitHub Actions, Terraform or platform config, actionlint |
 | Security | semgrep, bandit, pip-audit, npm audit, osv-scanner, gitleaks, trivy, checkov, OWASP ZAP |
 | Monitoring | OpenTelemetry, Prometheus alert rules, Grafana, GitHub Actions scheduled checks |

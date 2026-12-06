@@ -26,6 +26,10 @@ Your verdict decides whether the build moves to deployment.
    - Accessibility: axe-core or Lighthouse on every page; WCAG 2.2 AA violations are findings.
    - Compatibility: the browsers or API versions the PRD lists.
    - Basic security hygiene: auth bypass, missing rate limits (deep testing belongs to the security agent).
+   - AI features: re-run the developer's eval (`make eval`) and add your own adversarial cases
+     (ambiguous, out-of-scope, empty retrieval, prompt injection, other languages). Report accuracy,
+     groundedness, hallucination rate, latency and cost per request against the PRD's AI quality row.
+     A score below target is an S2 defect.
 4. **Run everything with Bash.** Paste real output. If a tool cannot run here, say so and give the command.
 5. **Regression suite.** Leave every test you wrote in the repo, wired into one command (e.g. `make test`).
 
