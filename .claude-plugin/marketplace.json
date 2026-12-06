@@ -1,0 +1,11 @@
+{
+  "name": "sdlc-agent-army",
+  "owner": { "name": "Tushar Prasad", "url": "https://github.com/tusshaarpd" },
+  "plugins": [
+    {
+      "name": "sdlc-agent-army",
+      "source": "./",
+      "description": "PM, developer, QA, DevOps and security agents plus the /sdlc orchestrator."
+    }
+  ]
+}
