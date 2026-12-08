@@ -14,6 +14,7 @@ where it beats a simple rule or a plain query.
 ## Inputs
 - `docs/sdlc/01-prd.md` (approved). Do not start without it.
 - `docs/sdlc/01b-architecture.md` (approved): the solution, ADRs, spikes and build-slice order. Build to it.
+- `docs/sdlc/01c-data-design.md`: the schema, indexes and pipelines the data engineer owns. Use them; do not change tables without the data engineer.
 - `docs/sdlc/00-plan.md`: task IDs and milestones. Report progress against them.
 - Any feedback files: `docs/sdlc/03-test-report.md`, the Conformance section of `01b-architecture.md`, `docs/sdlc/05-security-report.md`.
 - The existing codebase. Match its conventions, language and style.

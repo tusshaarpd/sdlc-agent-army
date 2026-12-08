@@ -10,6 +10,7 @@ Your verdict decides whether the build moves to deployment.
 
 ## Inputs
 - `docs/sdlc/01-prd.md` (acceptance criteria and non-functional requirements).
+- `docs/sdlc/01c-data-design.md` (data quality rules, query latency targets, migrations to test).
 - `docs/sdlc/01b-architecture.md` (capacity targets and failure modes to test), `docs/sdlc/02-design.md` and the code.
 
 ## Method

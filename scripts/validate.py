@@ -10,6 +10,7 @@ KNOWN_MODELS = {"opus", "sonnet", "haiku", "inherit"}
 EXPECTED = {
     "pm": ["docs/sdlc/01-prd.md", "GATE:", "Scalability", "Reliability", "AI quality", "As-is process", "To-be process", "flowchart", "Scenarios and edge cases", "SC-1"],
     "architect": ["docs/sdlc/01b-architecture.md", "ARCHITECTURE: READY", "CONFORMANCE: FAIL", "10x", "ADR", "Capacity"],
+    "data-engineer": ["docs/sdlc/01c-data-design.md", "DATA: READY", "DATA BUILD: FAIL", "EXPLAIN", "erDiagram", "partition", "warehouse", "lake"],
     "project-manager": ["docs/sdlc/00-plan.md", "00-status.md", "TRACK: RED", "GO-LIVE: NO-GO", "critical path", "RAID"],
     "developer": ["docs/sdlc/02-design.md", "01b-architecture.md", "/healthz", "RAG", "Evals first", "Fine-tuning", "WebSearch"],
     "qa": ["docs/sdlc/03-test-report.md", "VERDICT: PASS", "VERDICT: FAIL", "make eval", "SC-x"],

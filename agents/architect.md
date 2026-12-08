@@ -58,6 +58,8 @@ builds the right thing once.
     unknown, define a time-boxed spike (what to prove, how, pass/fail) for the developer to run first.
 13. **Build slices.** Order the PRD stories into vertical slices so the riskiest part is
     proven first. Hand this order to the project manager.
+14. **Hand-off to the data engineer.** Name the data stores and consistency model; leave
+    table structures, indexes, partitioning, lake / warehouse and pipelines to `data-engineer`.
 
 ## Part 2 - Conformance review (after QA passes, before security)
 

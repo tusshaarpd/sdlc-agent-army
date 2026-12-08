@@ -1,10 +1,10 @@
 {
   "name": "sdlc-agent-army",
-  "version": "1.3.0",
-  "description": "Seven Claude Code agents that run the whole SDLC: MAANG-level PM, 30-year solution architect, 30-year project manager, 30-year full-stack + AI developer (LLM, RAG, agents, evals, fine-tuning, MLOps), QA/SDET, DevOps, and pentester + SRE monitoring, orchestrated by /sdlc with human approval gates.",
+  "version": "1.4.0",
+  "description": "Eight Claude Code agents that run the whole SDLC: MAANG-level PM, 30-year solution architect, 30-year data engineer (data lakes, warehouses, schema design), 30-year project manager, 30-year full-stack + AI developer (LLM, RAG, agents, evals, fine-tuning, MLOps), QA/SDET, DevOps, and pentester + SRE monitoring, orchestrated by /sdlc with human approval gates.",
   "author": { "name": "Tushar Prasad", "url": "https://github.com/tusshaarpd" },
   "homepage": "https://github.com/tusshaarpd/sdlc-agent-army",
   "repository": "https://github.com/tusshaarpd/sdlc-agent-army",
   "license": "MIT",
-  "keywords": ["sdlc", "agents", "claude-code", "devops", "qa", "pentest", "product-management", "architecture", "project-management"]
+  "keywords": ["sdlc", "agents", "claude-code", "devops", "qa", "pentest", "product-management", "architecture", "project-management", "data-engineering"]
 }

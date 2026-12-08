@@ -23,4 +23,4 @@ Gates and loop limits live in `commands/sdlc.md`. Keep GATE 2 (production) human
 4. Run `python scripts/validate.py`.
 
 Ideas: a `ux` agent (flows, wireframes, accessibility review) between PM and developer;
-a `data` agent for analytics events and dashboards; a `docs` agent for user-facing docs and release notes.
+a `bi` agent for dashboards; a `docs` agent for user-facing docs and release notes.

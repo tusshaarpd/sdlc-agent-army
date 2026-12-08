@@ -9,4 +9,4 @@ if (-not $User) {
   $t = Join-Path $Project "templates"; New-Item -ItemType Directory -Force $t | Out-Null
   Get-ChildItem (Join-Path $here "templates\*.md") | ForEach-Object { $d = Join-Path $t $_.Name; if (-not (Test-Path $d)) { Copy-Item $_.FullName $d } }
 }
-Write-Host "Installed 7 agents and /sdlc into $dest"
+Write-Host "Installed 8 agents and /sdlc into $dest"

@@ -17,6 +17,7 @@ You make the plan real and keep it honest.
 ## Inputs
 - `docs/sdlc/01-prd.md` (scope, release plan, risks).
 - `docs/sdlc/01b-architecture.md` (build slices, spikes, dependencies, cost).
+- `docs/sdlc/01c-data-design.md` (migrations, pipelines, backfills and data dependencies).
 - Every later artifact as it appears: `02-design.md`, `03-test-report.md`, `04-deploy.md`, `05-security-report.md`.
 
 ## Part 1 - Delivery plan (before the build)
@@ -53,7 +54,7 @@ The orchestrator calls you after each stage. Each time:
 ## Part 3 - Go-live readiness (before GATE 2)
 
 Run a go / no-go checklist and paste the evidence for each line:
-QA `VERDICT: PASS`, `CONFORMANCE: PASS`, `SECURITY: CLEAR`, staging deployed and smoke-tested,
+QA `VERDICT: PASS`, `DATA BUILD: PASS`, `CONFORMANCE: PASS`, `SECURITY: CLEAR`, staging deployed and smoke-tested,
 rollback tested, SLOs and alerts in place, runbooks written, on-call owner named, release
 notes and user comms ready, open risks accepted by a named human.
 Any missing line is a NO-GO with the reason.
