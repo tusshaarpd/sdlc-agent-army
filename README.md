@@ -153,6 +153,16 @@ docs/              customising.md
 - [AI Automation Workflows](https://github.com/tusshaarpd/ai-automation-workflows): an earlier Python SDLC team using the Claude API directly (PM → architect → engineer → QA → reviewer).
 - [Workflow reimagination playbook](https://github.com/tusshaarpd/tusshaarpd/tree/main/workflow-reimagination): the method behind this repo: deconstruct, reimagine, prototype, scale, measure.
 
+## The agent armies
+
+| Army | For |
+|---|---|
+| [Consulting](https://github.com/tusshaarpd/consulting-agent-army) | Strategy problems: research, first-principles diagnosis, recommendation and deck |
+| [Finance](https://github.com/tusshaarpd/finance-agent-army) | CFO office: close, forecast, cash, cost, capital, board pack |
+| [Process Re-engineering](https://github.com/tusshaarpd/process-reengineering-army) | Redesign and automate end-to-end processes |
+| [Audit](https://github.com/tusshaarpd/audit-agent-army) | Risk-based internal audit, controls testing, analytics, ITGC, fraud |
+| **SDLC** (this repo) | Build software: PM, architect, data engineer, developer, QA, DevOps, security |
+
 ## Author
 
 **Tushar Prasad**, AI product leader. [GitHub](https://github.com/tusshaarpd) · [LinkedIn](https://linkedin.com/in/tusharprasad6a15315a)
