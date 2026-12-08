@@ -7,4 +7,4 @@ mkdir -p "$DEST/agents" "$DEST/commands"
 cp "$HERE"/agents/*.md "$DEST/agents/"
 cp "$HERE"/commands/*.md "$DEST/commands/"
 if [[ "${1:-}" != "--user" ]]; then mkdir -p "${1:-.}/templates" && cp -n "$HERE"/templates/*.md "${1:-.}/templates/" || true; fi
-echo "Installed 5 agents and /sdlc into $DEST"
+echo "Installed 7 agents and /sdlc into $DEST"

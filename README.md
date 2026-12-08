@@ -1,10 +1,10 @@
 # SDLC Agent Army
 
-**Five AI agents that take a one-line requirement to a tested, secured, deployed and monitored product, with a human approving the two decisions that matter.**
+**Seven AI agents that take a one-line requirement to a well-architected, tested, secured, deployed and monitored product, delivered on plan, with a human approving the two decisions that matter.**
 
 Built as a [Claude Code](https://docs.claude.com/en/docs/claude-code) plugin: plain Markdown agents, one orchestrator command, no framework lock-in.
 
-![agents](https://img.shields.io/badge/agents-5-00A862)
+![agents](https://img.shields.io/badge/agents-7-00A862)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 ---
@@ -14,35 +14,47 @@ Built as a [Claude Code](https://docs.claude.com/en/docs/claude-code) plugin: pl
 | # | Agent | Plays the role of | What it produces | Model |
 |---|---|---|---|---|
 | 1 | [`pm`](agents/pm.md) | Principal PM at a MAANG company | PRD: problem, metrics, **as-is and to-be process flowcharts** (Mermaid swimlanes, state and sequence diagrams), user stories with Given/When/Then, a **scenario catalogue** (happy path, alternate paths, edge cases, failures, abuse; 13 categories), **non-functional requirements** (scalability, performance, reliability, security, privacy, observability, accessibility, cost, **AI quality**), risks, release plan | Opus |
-| 2 | [`developer`](agents/developer.md) | Staff full-stack **and AI engineer**, 30 years | Architecture + ADRs, frontend, backend, data model, **AI/ML: LLM apps, RAG, agents, MCP tools, evals, fine-tuning (LoRA), classic ML, MLOps**, tests that were actually run, health checks, structured logs | Opus |
-| 3 | [`qa`](agents/qa.md) | Principal QA / SDET | Traceability matrix covering every story, **scenario** and flowchart branch, functional, API, E2E (Playwright), **load (k6)**, resilience, accessibility (axe), **AI eval and adversarial** tests, defects by severity, PASS/FAIL verdict | Sonnet |
-| 4 | [`devops`](agents/devops.md) | Senior DevOps / platform engineer | Dockerfile, dev/staging/prod as code, **CI/CD on GitHub Actions** with quality and security gates, staging deploy, blue-green/canary, rollback | Sonnet |
-| 5 | [`security`](agents/security.md) | Pentester (OSCP-level) + SRE | STRIDE threat model, SAST/dependency/secret/container scans, **authorised** OWASP ZAP + manual OWASP Top 10 tests, CVSS-scored findings, then **SLOs, alerts, synthetic checks, weekly scans, runbooks** | Opus |
+| 2 | [`architect`](agents/architect.md) | Principal solution architect, 30 years, systems serving millions of users | Drivers and **capacity maths at launch and 10x**, options and trade-offs (build vs buy, monolith vs services, sync vs async, data stores, AI pattern), **C4 + sequence diagrams**, scale and reliability design, data and security architecture, **cost model**, ADRs, spikes, build-slice order; later a **conformance review** of the code | Opus |
+| 3 | [`project-manager`](agents/project-manager.md) | Senior technical project manager, 30 years delivering large-scale programmes | **Delivery plan**: work breakdown, milestones, **critical path**, **RAID log**, Definition of Ready / Done, loop and cost budgets; **RAG status at every hand-off**; **go-live go / no-go checklist** | Sonnet |
+| 4 | [`developer`](agents/developer.md) | Staff full-stack **and AI engineer**, 30 years | Detailed design to the architect's blueprint, frontend, backend, data model, **AI/ML: LLM apps, RAG, agents, MCP tools, evals, fine-tuning (LoRA), classic ML, MLOps**, tests that were actually run, health checks, structured logs | Opus |
+| 5 | [`qa`](agents/qa.md) | Principal QA / SDET | Traceability matrix covering every story, **scenario** and flowchart branch, functional, API, E2E (Playwright), **load (k6)**, resilience, accessibility (axe), **AI eval and adversarial** tests, defects by severity, PASS/FAIL verdict | Sonnet |
+| 6 | [`devops`](agents/devops.md) | Senior DevOps / platform engineer | Dockerfile, dev/staging/prod as code, **CI/CD on GitHub Actions** with quality and security gates, staging deploy, blue-green/canary, rollback | Sonnet |
+| 7 | [`security`](agents/security.md) | Pentester (OSCP-level) + SRE | STRIDE threat model, SAST/dependency/secret/container scans, **authorised** OWASP ZAP + manual OWASP Top 10 tests, CVSS-scored findings, then **SLOs, alerts, synthetic checks, weekly scans, runbooks** | Opus |
 
 ## How it flows
 
 ```mermaid
 flowchart LR
-    R[Requirement] --> PM[1 PM agent<br/>PRD + NFRs]
-    PM --> G1{{GATE 1<br/>Human approves PRD}}
-    G1 --> DEV[2 Developer agent<br/>design + code + tests]
-    DEV --> QA[3 QA agent<br/>functional + non-functional]
+    R[Requirement] --> PM[1 PM<br/>PRD + NFRs]
+    PM --> ARC[2 Architect<br/>solution + 10x sizing]
+    ARC -- needs input --> PM
+    ARC --> PJM[3 Project manager<br/>plan + critical path]
+    PJM --> G1{{GATE 1<br/>Human approves<br/>PRD + architecture + plan}}
+    G1 --> DEV[4 Developer<br/>build + tests]
+    DEV --> QA[5 QA<br/>functional + non-functional]
     QA -- FAIL: defects --> DEV
-    QA -- PASS --> SEC1[5 Security agent<br/>pentest]
+    QA -- PASS --> CON[2 Architect<br/>conformance review]
+    CON -- FAIL: must-fix --> DEV
+    CON -- PASS --> SEC1[7 Security<br/>pentest]
     SEC1 -- BLOCKED: findings --> DEV
-    SEC1 -- CLEAR --> OPS[4 DevOps agent<br/>CI/CD + staging]
-    OPS --> G2{{GATE 2<br/>Human: ship it}}
+    SEC1 -- CLEAR --> OPS[6 DevOps<br/>CI/CD + staging]
+    OPS --> GL[3 Project manager<br/>go / no-go]
+    GL --> G2{{GATE 2<br/>Human: ship it}}
     G2 --> PROD[Production]
-    PROD --> SEC2[5 Security agent<br/>SLOs, alerts, monitoring]
+    PROD --> SEC2[7 Security<br/>SLOs, alerts, monitoring]
 ```
 
-- **Feedback loops, capped.** QA failures go back to the developer (max 3 loops); critical or high security findings go back too (max 2). After that the orchestrator stops and asks you.
+The project manager also runs after every stage: it updates `00-status.md`, checks evidence, and reports `TRACK: GREEN / AMBER / RED`. On RED the orchestrator stops and asks you.
+
+- **Feedback loops, capped.** QA failures go back to the developer (max 3 loops); architecture deviations and critical or high security findings go back too (max 2 each). After that the orchestrator stops and asks you.
 - **Every hand-off is a file** in `docs/sdlc/`, so you can read, edit or re-run any stage:
 
 | File | Written by |
 |---|---|
-| `00-status.md` | orchestrator: stage, loops, blockers |
+| `00-plan.md` | project-manager: work breakdown, milestones, critical path, RAID |
+| `00-status.md` | project-manager: stage, RAG status, loops, blockers |
 | `01-prd.md` | pm |
+| `01b-architecture.md` | architect (`ARCHITECTURE: READY`, later `CONFORMANCE: PASS` / `FAIL`) |
 | `02-design.md` | developer |
 | `03-test-report.md` | qa (`VERDICT: PASS` / `FAIL`) |
 | `04-deploy.md` | devops |
@@ -75,6 +87,8 @@ Run the whole pipeline:
 Or call one agent on its own:
 ```
 Use the pm agent to write a PRD for adding SSO to our admin dashboard
+Use the architect agent to design this PRD for 5 million monthly users and size it at 10x
+Use the project-manager agent to build a delivery plan and RAID log from the PRD and architecture
 Use the qa agent to load-test the /search endpoint against the PRD targets
 Use the security agent to threat-model and scan this repo (local only)
 ```
@@ -82,11 +96,13 @@ Use the security agent to threat-model and scan this repo (local only)
 ## Design principles
 
 1. **Process before features.** The PM redesigns the to-be process from the outcome backwards, then lists every scenario and edge case; QA must test each one.
-2. **Requirements before code.** The developer will not start without an approved PRD, and every non-functional requirement must be a number ("p95 < 300 ms at 200 RPS"), not an adjective.
-3. **Nothing is "passing" unless it ran.** Agents must paste real tool output; the orchestrator refuses to report a test, scan or deploy that has no evidence.
-4. **Humans own the irreversible calls.** Two gates: approving the PRD and shipping to production. Agents never deploy to prod, change DNS or spend money on their own.
-5. **Security is scoped and authorised.** The pentest agent only tests this repo and environments you own (localhost, compose, your staging), asks before any network scan, and never runs DoS or destructive payloads.
-6. **Operate, don't just ship.** The last stage leaves SLOs, burn-rate alerts, synthetic checks, weekly scans and runbooks, so problems are caught in minutes.
+2. **Right solution before code.** The architect sizes the system at launch and 10x, compares options and records every choice in an ADR tied to a PRD number. No gold-plating: one database and one server is the answer when the numbers say so.
+3. **Requirements before code.** The developer will not start without an approved PRD, and every non-functional requirement must be a number ("p95 < 300 ms at 200 RPS"), not an adjective.
+4. **Nothing is "passing" unless it ran.** Agents must paste real tool output; the orchestrator refuses to report a test, scan or deploy that has no evidence.
+5. **On track, in the open.** The project manager owns the plan, budgets and RAID log, reports RAG status at every hand-off and runs a go / no-go checklist before production.
+6. **Humans own the irreversible calls.** Two gates: approving the PRD, architecture and plan, and shipping to production. Agents never deploy to prod, change DNS or spend money on their own.
+7. **Security is scoped and authorised.** The pentest agent only tests this repo and environments you own (localhost, compose, your staging), asks before any network scan, and never runs DoS or destructive payloads.
+8. **Operate, don't just ship.** The last stage leaves SLOs, burn-rate alerts, synthetic checks, weekly scans and runbooks, so problems are caught in minutes.
 
 ## AI engineering built in
 
@@ -101,6 +117,8 @@ The developer agent treats AI as engineering, not magic:
 
 | Stage | Tools |
 |---|---|
+| Architect | Mermaid C4 / sequence diagrams, cloud pricing calculators and service limits (checked on the web), quick load smoke tests |
+| Project manager | Mermaid gantt / critical-path charts, Markdown RAID log and status board |
 | Developer (AI) | Anthropic / OpenAI SDKs, pgvector, Qdrant, FAISS, Hugging Face PEFT + TRL, MLflow, Langfuse |
 | QA | pytest / vitest, Playwright, k6 or Locust, axe-core / Lighthouse, eval harness + LLM judge |
 | DevOps | Docker, Docker Compose, GitHub Actions, Terraform or platform config, actionlint |
@@ -112,7 +130,7 @@ If a tool is missing, the agent says so and gives you the exact command instead 
 ## Repository layout
 
 ```
-agents/            pm.md  developer.md  qa.md  devops.md  security.md
+agents/            pm.md  architect.md  project-manager.md  developer.md  qa.md  devops.md  security.md
 commands/          sdlc.md            (the /sdlc orchestrator)
 templates/         prd.md  test-report.md  security-report.md
 scripts/           install.sh  install.ps1  validate.py
@@ -122,7 +140,7 @@ docs/              customising.md
 
 ## Quality checks on this repo
 
-`python scripts/validate.py` checks each agent's frontmatter (name, tools, model), that every agent writes its artifact and verdict line, that the orchestrator calls all five agents and has both gates, and that the plugin manifests parse. The plugin also passes `claude plugin validate`.
+`python scripts/validate.py` checks each agent's frontmatter (name, tools, model), that every agent writes its artifact and verdict line, that the orchestrator calls all seven agents and has both gates, and that the plugin manifests parse. The plugin also passes `claude plugin validate`.
 
 ## Related
 

@@ -5,7 +5,7 @@
     {
       "name": "sdlc-agent-army",
       "source": "./",
-      "description": "PM, developer, QA, DevOps and security agents plus the /sdlc orchestrator."
+      "description": "PM, architect, project manager, developer, QA, DevOps and security agents plus the /sdlc orchestrator."
     }
   ]
 }
